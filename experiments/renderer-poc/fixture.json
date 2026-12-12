@@ -1,0 +1,108 @@
+{
+  "users": [
+    { "id": 1, "name": "小林", "avatar": null },
+    { "id": 2, "name": "小明", "avatar": null }
+  ],
+  "selfId": 1,
+  "settings": {
+    "platform": "ios",
+    "time": "14:32",
+    "signal": 4,
+    "secondarySignal": 3,
+    "simMode": "single",
+    "wifiEnabled": true,
+    "battery": 78,
+    "contactName": "小明",
+    "unreadCount": 2,
+    "selfBubbleColor": "#95ec69",
+    "otherBubbleColor": "#ffffff",
+    "backgroundColor": "#ededed",
+    "backgroundImage": null
+  },
+  "messages": [
+    {
+      "id": 1,
+      "type": "time",
+      "senderId": 0,
+      "content": "昨天 21:08",
+      "params": {}
+    },
+    {
+      "id": 2,
+      "type": "text",
+      "senderId": 2,
+      "content": "在吗？晚上方便聊一下吗？",
+      "params": {}
+    },
+    {
+      "id": 3,
+      "type": "text",
+      "senderId": 2,
+      "content": "有个小事想确认一下，不着急。",
+      "params": {}
+    },
+    {
+      "id": 4,
+      "type": "text",
+      "senderId": 1,
+      "content": "在的，你说。",
+      "params": {}
+    },
+    {
+      "id": 5,
+      "type": "time",
+      "senderId": 0,
+      "content": "今天 14:32",
+      "params": {}
+    },
+    {
+      "id": 6,
+      "type": "text",
+      "senderId": 2,
+      "content": "就是上次提到的那件事，我把要点整理了一下：\n1. 时间尽量定在本周\n2. 地点还是老地方\n3. 如果临时有变，提前说一声就好",
+      "params": {}
+    },
+    {
+      "id": 7,
+      "type": "image",
+      "senderId": 2,
+      "content": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAABaCAIAAAD8YgW4AAAAj0lEQVR42u3QQQ0AAAgEoMtnOuvZxhbOBxsJSPVwIApEi0a0aNEWRItGtGjRFkSLRrRo0YgWjWjRohEtGtGiRSNaNKJFi0a0aESLFo1o0YgWLRrRohEtWjSiRSNatGhEi0a0aNGIFo1o0aIRLRrRokUjWjSiRYtGtGhEixaNaNGIFi0a0aIRLVo0okUj+osFM6+zuhf8JqsAAAAASUVORK5CYII=",
+      "params": {}
+    },
+    {
+      "id": 8,
+      "type": "text",
+      "senderId": 1,
+      "content": "收到，图片清楚。那我这边按这个安排。",
+      "params": {}
+    },
+    {
+      "id": 9,
+      "type": "text",
+      "senderId": 1,
+      "content": "对了，饭钱我先转你。",
+      "params": {}
+    },
+    {
+      "id": 10,
+      "type": "transfer",
+      "senderId": 1,
+      "content": "",
+      "params": { "amount": "128.00", "remark": "饭钱" }
+    },
+    {
+      "id": 11,
+      "type": "redpacket",
+      "senderId": 2,
+      "content": "",
+      "params": { "remark": "谢谢招待" }
+    },
+    {
+      "id": 12,
+      "type": "text",
+      "senderId": 2,
+      "content": "哈哈好，那我们周内见。这是一段故意写得很长的文字，用来验证气泡换行与长文本在固定手机宽度下是否稳定折行：一二三四五六七八九十，甲乙丙丁戊己庚辛壬癸，重复到足够长——再确认一次渲染边界。",
+      "params": {}
+    }
+  ]
+}

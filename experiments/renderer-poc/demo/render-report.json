@@ -1,0 +1,13 @@
+{
+  "ok": true,
+  "bytes": 617072,
+  "sha256_run1": "9ac55fdd27e71b1a760feace05e8e56ff5b7df14c049f90be2f33dcf0c28275d",
+  "sha256_run2": "9ac55fdd27e71b1a760feace05e8e56ff5b7df14c049f90be2f33dcf0c28275d",
+  "layout": "long",
+  "widthHint": "long layout: native 1125 CSS-px phone, full conversation height",
+  "files": {
+    "run1": "/Users/lifei/Documents/T02_code/wechat-dialog-generator/experiments/renderer-poc/demo/chat-run-1.png",
+    "run2": "/Users/lifei/Documents/T02_code/wechat-dialog-generator/experiments/renderer-poc/demo/chat-run-2.png",
+    "stable": "/Users/lifei/Documents/T02_code/wechat-dialog-generator/experiments/renderer-poc/demo/chat-stable.png"
+  }
+}
