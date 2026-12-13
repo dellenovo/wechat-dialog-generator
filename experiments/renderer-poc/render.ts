@@ -136,8 +136,35 @@ export async function renderChatToImage(
   }
 }
 
+async function inlineLocalMapImages(data: ChatRenderData, fixtureDir: string): Promise<ChatRenderData> {
+  const { readFile } = await import('node:fs/promises')
+  const messages = await Promise.all(
+    data.messages.map(async message => {
+      const mapImage = message.params?.mapImage
+      if (!mapImage || mapImage.startsWith('data:') || /^https?:\/\//i.test(mapImage)) {
+        return message
+      }
+      const absolute = path.resolve(fixtureDir, mapImage)
+      const bytes = await readFile(absolute)
+      const ext = path.extname(absolute).toLowerCase()
+      const mime =
+        ext === '.jpg' || ext === '.jpeg' ? 'image/jpeg' : ext === '.webp' ? 'image/webp' : 'image/png'
+      return {
+        ...message,
+        params: {
+          ...message.params,
+          mapImage: `data:${mime};base64,${bytes.toString('base64')}`,
+        },
+      }
+    }),
+  )
+  return { ...data, messages }
+}
+
 /** CLI / programmatic helper: load JSON fixture from disk. */
 export async function loadFixture(fixturePath = path.join(pocRoot, 'fixture.json')): Promise<ChatRenderData> {
   const { readFile } = await import('node:fs/promises')
-  return JSON.parse(await readFile(path.resolve(fixturePath), 'utf8')) as ChatRenderData
+  const absolute = path.resolve(fixturePath)
+  const data = JSON.parse(await readFile(absolute, 'utf8')) as ChatRenderData
+  return inlineLocalMapImages(data, path.dirname(absolute))
 }

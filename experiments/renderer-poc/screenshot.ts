@@ -1,8 +1,14 @@
 /**
- * CLI: render the fixed fixture twice and assert byte-identical PNGs.
+ * CLI: render a chat fixture twice and assert byte-identical PNGs.
  *
  *   npx tsx experiments/renderer-poc/screenshot.ts
  *   npm run poc:render
+ *   npm run poc:render:location
+ *
+ * Optional flags:
+ *   --fixture <path>   default: experiments/renderer-poc/fixture.json
+ *   --out-dir <path>   default: experiments/renderer-poc/demo
+ *   --prefix <name>    output file prefix (default: chat | location)
  */
 import { createHash } from 'node:crypto'
 import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises'
@@ -11,20 +17,34 @@ import { fileURLToPath } from 'node:url'
 import { loadFixture, renderChatToImage } from './render'
 
 const pocRoot = path.dirname(fileURLToPath(import.meta.url))
-const demoDir = path.join(pocRoot, 'demo')
 
 function sha256(buf: Buffer) {
   return createHash('sha256').update(buf).digest('hex')
 }
 
+function readArg(flag: string): string | undefined {
+  const index = process.argv.indexOf(flag)
+  if (index < 0) return undefined
+  return process.argv[index + 1]
+}
+
 async function main() {
-  await mkdir(demoDir, { recursive: true })
-  const data = await loadFixture()
+  const fixturePath = path.resolve(readArg('--fixture') ?? path.join(pocRoot, 'fixture.json'))
+  const outDir = path.resolve(readArg('--out-dir') ?? path.join(pocRoot, 'demo'))
+  const prefix =
+    readArg('--prefix') ??
+    (path.basename(fixturePath).includes('location') ? 'location' : 'chat')
 
-  const firstPath = path.join(demoDir, 'chat-run-1.png')
-  const secondPath = path.join(demoDir, 'chat-run-2.png')
-  const stablePath = path.join(demoDir, 'chat-stable.png')
+  await mkdir(outDir, { recursive: true })
+  const data = await loadFixture(fixturePath)
 
+  const firstPath = path.join(outDir, `${prefix}-run-1.png`)
+  const secondPath = path.join(outDir, `${prefix}-run-2.png`)
+  const stablePath = path.join(outDir, `${prefix}-stable.png`)
+  const reportName = prefix === 'chat' ? 'render-report.json' : `${prefix}-render-report.json`
+
+  console.log(`[poc:render] fixture=${fixturePath}`)
+  console.log(`[poc:render] outDir=${outDir} prefix=${prefix}`)
   console.log('[poc:render] rendering run 1…')
   const out1 = await renderChatToImage(data, { outputPath: firstPath, returnBuffer: true })
   if (!Buffer.isBuffer(out1)) throw new Error('expected PNG buffer from run 1')
@@ -37,6 +57,8 @@ async function main() {
   const hash2 = sha256(out2)
   const report = {
     ok: hash1 === hash2,
+    prefix,
+    fixture: fixturePath,
     bytes: out1.byteLength,
     sha256_run1: hash1,
     sha256_run2: hash2,
@@ -50,7 +72,7 @@ async function main() {
   }
 
   if (hash1 !== hash2) {
-    await writeFile(path.join(demoDir, 'diff-report.json'), JSON.stringify(report, null, 2))
+    await writeFile(path.join(outDir, `${prefix}-diff-report.json`), JSON.stringify(report, null, 2))
     console.error('[poc:render] FAIL: unexpected visual diff between two runs')
     console.error(JSON.stringify(report, null, 2))
     process.exitCode = 1
@@ -58,8 +80,7 @@ async function main() {
   }
 
   await copyFile(firstPath, stablePath)
-  await writeFile(path.join(demoDir, 'render-report.json'), JSON.stringify(report, null, 2))
-  // Sanity: files exist and are PNGs
+  await writeFile(path.join(outDir, reportName), JSON.stringify(report, null, 2))
   const header = await readFile(stablePath)
   if (header.subarray(0, 8).toString('hex') !== '89504e470d0a1a0a') {
     throw new Error('stable output is not a PNG')

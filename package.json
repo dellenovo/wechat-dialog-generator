@@ -10,7 +10,8 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "poc:dev": "vite --config experiments/renderer-poc/vite.config.ts",
-    "poc:render": "tsx experiments/renderer-poc/screenshot.ts"
+    "poc:render": "tsx experiments/renderer-poc/screenshot.ts",
+    "poc:render:location": "tsx experiments/renderer-poc/screenshot.ts --fixture experiments/renderer-poc/fixture-location.json --out-dir experiments/renderer-poc/demo --prefix location"
   },
   "dependencies": {
     "@base-ui/react": "1.8.0",

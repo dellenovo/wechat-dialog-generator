@@ -5,7 +5,7 @@ const SHARE_PREFIX = 'same='
 const SHARE_VERSION = 1
 const MAX_SHARE_URL_LENGTH = 60_000
 const MAX_DECODED_BYTES = 512_000
-const messageTypes = new Set(['text', 'time', 'image', 'voice', 'redpacket', 'transfer'])
+const messageTypes = new Set(['text', 'time', 'image', 'voice', 'redpacket', 'transfer', 'location'])
 
 function base64UrlEncode(bytes: Uint8Array) {
   let binary = ''
@@ -108,6 +108,16 @@ export function sanitizeSharedSnapshot(value: unknown): ChatProjectSnapshot {
         transcript: boundedText(message?.params?.transcript, 2_000) || undefined,
         amount: boundedText(message?.params?.amount, 32) || undefined,
         remark: boundedText(message?.params?.remark, 100) || undefined,
+        title: boundedText(message?.params?.title, 120) || undefined,
+        address: boundedText(message?.params?.address, 240) || undefined,
+        lat: message?.params?.lat === undefined
+          ? undefined
+          : boundedNumber(message.params.lat, 0, -90, 90),
+        lng: message?.params?.lng === undefined
+          ? undefined
+          : boundedNumber(message.params.lng, 0, -180, 180),
+        // Static map bytes stay local (same policy as avatars / message images).
+        mapImage: undefined,
       },
     }
   })

@@ -1,0 +1,106 @@
+{
+  "users": [
+    { "id": 1, "name": "小林", "avatar": null },
+    { "id": 2, "name": "小明", "avatar": null }
+  ],
+  "selfId": 1,
+  "settings": {
+    "platform": "ios",
+    "time": "15:18",
+    "signal": 4,
+    "secondarySignal": 3,
+    "simMode": "single",
+    "wifiEnabled": true,
+    "battery": 72,
+    "contactName": "小明",
+    "unreadCount": 1,
+    "selfBubbleColor": "#95ec69",
+    "otherBubbleColor": "#ffffff",
+    "backgroundColor": "#ededed",
+    "backgroundImage": null
+  },
+  "messages": [
+    {
+      "id": 1,
+      "type": "time",
+      "senderId": 0,
+      "content": "今天 15:10",
+      "params": {}
+    },
+    {
+      "id": 2,
+      "type": "text",
+      "senderId": 2,
+      "content": "我到新街口了，你看这个位置方便吗？",
+      "params": {}
+    },
+    {
+      "id": 3,
+      "type": "location",
+      "senderId": 2,
+      "content": "南京新街口",
+      "params": {
+        "title": "南京新街口",
+        "address": "南京市秦淮区中山南路",
+        "lat": 32.0415,
+        "lng": 118.7844,
+        "mapImage": "./assets/TEST-map-xinjiekou.png"
+      }
+    },
+    {
+      "id": 4,
+      "type": "text",
+      "senderId": 1,
+      "content": "可以。那我们改去这家店吧，我发位置给你。",
+      "params": {}
+    },
+    {
+      "id": 5,
+      "type": "location",
+      "senderId": 1,
+      "content": "小厨娘淮扬菜（测试地点）",
+      "params": {
+        "title": "小厨娘淮扬菜（测试地点）",
+        "address": "南京市建邺区（测试地址）",
+        "lat": 32.0362,
+        "lng": 118.7348,
+        "mapImage": "./assets/TEST-map-xiaochuniang.png"
+      }
+    },
+    {
+      "id": 6,
+      "type": "text",
+      "senderId": 2,
+      "content": "收到，我现在过去。",
+      "params": {}
+    },
+    {
+      "id": 7,
+      "type": "image",
+      "senderId": 2,
+      "content": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAABaCAIAAAD8YgW4AAAAj0lEQVR42u3QQQ0AAAgEoMtnOuvZxhbOBxsJSPVwIApEi0a0aNEWRItGtGjRFkSLRrRo0YgWjWjRohEtGtGiRSNaNKJFi0a0aESLFo1o0YgWLRrRohEtWjSiRSNatGhEi0a0aNGIFo1o0aIRLRrRokUjWjSiRYtGtGhEixaNaNGIFi0a0aIRLVo0okUj+osFM6+zuhf8JqsAAAAASUVORK5CYII=",
+      "params": {}
+    },
+    {
+      "id": 8,
+      "type": "transfer",
+      "senderId": 1,
+      "content": "",
+      "params": { "amount": "88.00", "remark": "午饭 AA" }
+    },
+    {
+      "id": 9,
+      "type": "redpacket",
+      "senderId": 2,
+      "content": "",
+      "params": { "remark": "到了请你喝杯茶" }
+    },
+    {
+      "id": 10,
+      "type": "text",
+      "senderId": 1,
+      "content": "好，位置卡和转账都收到了。",
+      "params": {}
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "prefix": "location",
+  "fixture": "/Users/lifei/Documents/T02_code/wechat-dialog-generator/experiments/renderer-poc/fixture-location.json",
+  "bytes": 492286,
+  "sha256_run1": "a25ca1831da5e303aa1ce848cda5c625da0726d936f6dc3ce5e996f38993c681",
+  "sha256_run2": "a25ca1831da5e303aa1ce848cda5c625da0726d936f6dc3ce5e996f38993c681",
+  "layout": "long",
+  "widthHint": "long layout: native 1125 CSS-px phone, full conversation height",
+  "files": {
+    "run1": "/Users/lifei/Documents/T02_code/wechat-dialog-generator/experiments/renderer-poc/demo/location-run-1.png",
+    "run2": "/Users/lifei/Documents/T02_code/wechat-dialog-generator/experiments/renderer-poc/demo/location-run-2.png",
+    "stable": "/Users/lifei/Documents/T02_code/wechat-dialog-generator/experiments/renderer-poc/demo/location-stable.png"
+  }
+}

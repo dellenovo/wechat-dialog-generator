@@ -32,6 +32,44 @@ function TimeNotice({ content }: { content: string }) {
   );
 }
 
+/** WeChat-style location share card (static map image + pin; not a live map). */
+function LocationMessage({
+  title,
+  address,
+  mapImage,
+}: {
+  title: string;
+  address: string;
+  mapImage: string | null;
+  isSelf: boolean;
+}) {
+  return (
+    <div className="wc-bubble wc-bubble-location">
+      <span className="wc-arrow" style={{ background: '#ffffff' }} />
+      <div className="wc-loc-text">
+        <div className="wc-loc-title">{escHtml(title)}</div>
+        {address ? <div className="wc-loc-address">{escHtml(address)}</div> : null}
+      </div>
+      <div className="wc-loc-map">
+        {mapImage ? (
+          <img className="wc-loc-map-img" src={mapImage} alt="" draggable={false} />
+        ) : (
+          <div className="wc-loc-map-fallback" aria-hidden />
+        )}
+        <span className="wc-loc-pin" aria-hidden>
+          <svg viewBox="0 0 24 36" width="36" height="54" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M12 0C5.9 0 1 4.9 1 11c0 7.4 9.2 17.8 10.3 19.1a1 1 0 0 0 1.4 0C13.8 28.8 23 18.4 23 11 23 4.9 18.1 0 12 0z"
+              fill="#e64340"
+            />
+            <circle cx="12" cy="11" r="4.2" fill="#fff" />
+          </svg>
+        </span>
+      </div>
+    </div>
+  );
+}
+
 function ChatBubble({ msg, messageNumber, user, userIndex, isSelf, isGroup, selfColor, otherColor, onUpdateMessage, onImageError }: {
   msg: ChatMessage;
   messageNumber: number;
@@ -129,6 +167,15 @@ function ChatBubble({ msg, messageNumber, user, userIndex, isSelf, isGroup, self
             </div>
             <div className="wc-rp-bottom"><span>微信转账</span></div>
           </div>
+        );
+      case 'location':
+        return (
+          <LocationMessage
+            title={msg.params.title || msg.content || '位置'}
+            address={msg.params.address || ''}
+            mapImage={msg.params.mapImage || null}
+            isSelf={isSelf}
+          />
         );
       default:
         return null;

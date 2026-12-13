@@ -51,6 +51,33 @@ test('rejects malformed shared snapshots', () => {
   assert.throws(() => sanitizeSharedSnapshot({ users: [], messages: 'private' }), /缺少对话数据/)
 })
 
+test('keeps location share fields but strips local map image bytes', () => {
+  const sanitized = sanitizeSharedSnapshot({
+    ...snapshot,
+    messages: [
+      {
+        id: 3,
+        type: 'location',
+        senderId: 1,
+        content: '南京新街口',
+        params: {
+          title: '南京新街口',
+          address: '南京市秦淮区中山南路',
+          lat: 32.0415,
+          lng: 118.7844,
+          mapImage: 'data:image/png;base64,private-map',
+        },
+      },
+    ],
+  })
+  assert.equal(sanitized.messages[0].type, 'location')
+  assert.equal(sanitized.messages[0].params.title, '南京新街口')
+  assert.equal(sanitized.messages[0].params.address, '南京市秦淮区中山南路')
+  assert.equal(sanitized.messages[0].params.lat, 32.0415)
+  assert.equal(sanitized.messages[0].params.lng, 118.7844)
+  assert.equal(sanitized.messages[0].params.mapImage, undefined)
+})
+
 test('ignores unrelated hash routes', async () => {
   assert.equal(await readSameTemplateHash('#editor'), null)
 })

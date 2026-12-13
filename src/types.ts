@@ -4,7 +4,7 @@ export interface ChatUser {
   avatar: string | null;
 }
 
-export type MessageType = 'text' | 'time' | 'image' | 'voice' | 'redpacket' | 'transfer';
+export type MessageType = 'text' | 'time' | 'image' | 'voice' | 'redpacket' | 'transfer' | 'location';
 
 export interface ChatMessage {
   id: number;
@@ -16,6 +16,16 @@ export interface ChatMessage {
     transcript?: string;
     amount?: string;
     remark?: string;
+    /** Location share: POI / place name shown on the card. */
+    title?: string;
+    /** Location share: secondary address line. */
+    address?: string;
+    /** Optional WGS/GCJ latitude for future static-map APIs. */
+    lat?: number;
+    /** Optional WGS/GCJ longitude for future static-map APIs. */
+    lng?: number;
+    /** Static map preview image (data URL or same-origin path). Not a live map. */
+    mapImage?: string;
   };
 }
 
